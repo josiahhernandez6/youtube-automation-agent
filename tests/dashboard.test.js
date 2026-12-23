@@ -49,6 +49,11 @@ test('Creator dashboard in an isolated workspace', async t => {
 
     await t.test('Demo supports recipe previews without starting a generation', async () => {
       await page.click('#generate-button');
+      assert.ok(await page.isChecked('#generate-form [name=reviewScript]'));
+      assert.equal(await page.textContent('#generation-submit'), 'Create & review script');
+      await page.uncheck('#generate-form [name=reviewScript]');
+      assert.equal(await page.textContent('#generation-submit'), 'Start generation');
+      await page.check('#generate-form [name=reviewScript]');
       await page.locator('[data-select-recipe]').first().click();
       assert.ok(await page.inputValue('#generate-form [name=topic]'));
       assert.ok(await page.isDisabled('#generate-form [type=submit]'));

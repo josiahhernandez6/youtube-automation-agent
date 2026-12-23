@@ -930,9 +930,18 @@ kbd { font-family: var(--font-sans); border: 1px solid var(--line-strong); paddi
   h1 { font-size: 18px; }
 }
 
-.creation-modes { display: flex; gap: 4px; margin: 16px 0; background: var(--surface-inset); border-radius: 10px; padding: 4px; }
-.creation-modes button { flex: 1; padding: 9px 4px; border-radius: 7px; font-size: 13px; color: var(--muted); }
-.creation-modes button[aria-pressed=true] { background: var(--surface-3); color: var(--text); font-weight: 600; }
+.creation-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 18px; }
+.creation-modes button {
+  display: flex; align-items: center; gap: 10px; min-height: 68px; padding: 11px 12px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--surface-inset); color: var(--muted); text-align: left;
+}
+.creation-modes button:hover { border-color: var(--line-strong); background: var(--surface-2); }
+.creation-modes button[aria-pressed=true] { border-color: #ff704566; background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1px #ff70451a; }
+.creation-modes button .icon { width: 22px; height: 22px; color: var(--muted); }
+.creation-modes button[aria-pressed=true] .icon { color: var(--accent); }
+.creation-modes button span { display: grid; gap: 2px; }
+.creation-modes button strong { font-size: 13px; }
+.creation-modes button small { font-size: 11.5px; color: var(--muted); }
 #storyboard-form { min-width: 0; }
 #storyboard-form textarea { line-height: 1.5; resize: vertical; }
 #storyboard-hint { margin-top: -9px; }

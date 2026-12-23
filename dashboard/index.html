@@ -422,10 +422,19 @@
   </div>
 
   <dialog id="generate-dialog" class="dialog" aria-label="Create video">
-    <div class="dialog-heading"><h2>Create a video</h2><button type="button" class="close-button" aria-label="Close" data-close>×</button></div>
+    <div class="dialog-heading">
+      <div><p class="eyebrow">Production setup</p><h2>Create a video</h2></div>
+      <button type="button" class="close-button" aria-label="Close" data-close>×</button>
+    </div>
     <div class="creation-modes" role="group" aria-label="Creation mode">
-      <button type="button" aria-pressed="true" aria-controls="generate-form">AI production</button>
-      <button type="button" aria-pressed="false" aria-controls="storyboard-form">Local storyboard</button>
+      <button type="button" aria-pressed="true" aria-controls="generate-form">
+        <svg class="icon" aria-hidden="true"><use href="#i-pipeline"/></svg>
+        <span><strong>AI production</strong><small>Script, voice &amp; visuals</small></span>
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="storyboard-form">
+        <svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>
+        <span><strong>Local storyboard</strong><small>No keys or upload</small></span>
+      </button>
     </div>
     <form id="storyboard-form" class="hidden">
       <p class="callout">Make a silent MP4 on this computer. No keys, uploads or publishing. Download your cut before closing.</p>
@@ -469,9 +478,9 @@ From below, the bridge becomes a ceiling.</textarea>
         <label><span>Captions <small>SRT + Shorts style</small></span><select name="captionStyle"><option value="kinetic-pop">Kinetic Pop (Shorts)</option><option value="karaoke-bold">Karaoke Bold</option><option value="clean-bottom">Clean Editorial</option><option value="classic-srt">Classic SRT</option><option value="none">No captions</option></select></label>
         <label><span>Local motion</span><select name="motionEffect"><option value="kenburns" selected>Ken Burns zoom &amp; pan</option><option value="static">Static crossfade</option></select></label>
       </div>
-      <label class="toggle"><input type="checkbox" name="reviewScript"> Pause for script review before generating media</label>
+      <label class="toggle"><input type="checkbox" name="reviewScript" checked> Pause for script review before generating media</label>
       <p id="generation-note" class="callout">Follow progress in Overview. You can cancel between stages.</p>
-      <div class="form-actions"><button type="submit" class="button primary">Start generation</button><button type="button" class="button ghost" data-close>Cancel</button></div>
+      <div class="form-actions"><button id="generation-submit" type="submit" class="button primary">Create &amp; review script</button><button type="button" class="button ghost" data-close>Cancel</button></div>
     </form>
   </dialog>
 
