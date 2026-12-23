@@ -2265,6 +2265,19 @@ function setCreationMode(id) {
 for (const button of $$('.creation-modes button')) {
   button.addEventListener('click', () => setCreationMode(button.getAttribute('aria-controls')));
 }
+
+const reviewScriptToggle = $('#generate-form [name="reviewScript"]');
+const generationSubmit = $('#generation-submit');
+const generationNote = $('#generation-note');
+function updateGenerationReviewAction() {
+  const reviewEnabled = reviewScriptToggle.checked;
+  generationSubmit.textContent = reviewEnabled ? 'Create & review script' : 'Start generation';
+  generationNote.textContent = reviewEnabled
+    ? 'The script will pause before media generation. You can edit and approve it first.'
+    : 'Generation may charge configured providers. Follow progress in Overview.';
+}
+reviewScriptToggle.addEventListener('change', updateGenerationReviewAction);
+updateGenerationReviewAction();
 $('#start-storyboard').addEventListener('click', () => $('#generate-button').click());
 $('#generate-dialog').addEventListener('close', resetStoryboardPreview);
 storyboard.addEventListener('input', resetStoryboardPreview);
